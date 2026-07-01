@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Price Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="page">
+        <section class="panel">
+            <div class="header">
+                <p>Machine Learning Deployment</p>
+                <h1>Car Price Predictor</h1>
+                <span>Shaik Mohammad Sajjad | 23BAI10809</span>
+            </div>
+
+            <form action="/predict" method="POST" class="form">
+                <label>
+                    Present Price (in Lakhs)
+                    <input type="number" step="0.01" name="present_price" placeholder="Example: 6.50" required>
+                </label>
+
+                <label>
+                    Kilometers Driven
+                    <input type="number" name="kms_driven" placeholder="Example: 45000" required>
+                </label>
+
+                <label>
+                    Fuel Type
+                    <select name="fuel_type" required>
+                        <option value="0">Petrol</option>
+                        <option value="1">Diesel</option>
+                        <option value="2">CNG</option>
+                    </select>
+                </label>
+
+                <label>
+                    Seller Type
+                    <select name="seller_type" required>
+                        <option value="0">Dealer</option>
+                        <option value="1">Individual</option>
+                    </select>
+                </label>
+
+                <label>
+                    Transmission
+                    <select name="transmission" required>
+                        <option value="0">Manual</option>
+                        <option value="1">Automatic</option>
+                    </select>
+                </label>
+
+                <label>
+                    Previous Owners
+                    <input type="number" name="owner" min="0" max="5" value="0" required>
+                </label>
+
+                <label>
+                    Car Age
+                    <input type="number" name="car_age" min="0" max="40" placeholder="Example: 5" required>
+                </label>
+
+                <button type="submit">Predict Price</button>
+            </form>
+
+            {% if prediction_text %}
+            <div class="result">{{ prediction_text }}</div>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>
